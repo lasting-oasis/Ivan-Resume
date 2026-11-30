@@ -120,6 +120,12 @@ figcaption small{display:block;font-size:1em;color:var(--muted)}
   .rows{gap:.6em}
 }
 
+.langbar{width:100%;max-width:860px;display:flex;justify-content:flex-end;gap:.35em;margin-bottom:-1.1em}
+.langbar button{font-family:var(--display);font-weight:600;font-size:.86em;line-height:1;letter-spacing:.06em;text-transform:uppercase;padding:.45em .8em;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer}
+.langbar button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.langbar button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:640px){.langbar{margin-bottom:-.6em}}
+
 @page{size:Letter;margin:.4in}
 @media print{
   :root,:root[data-theme="dark"],:root:not([data-theme="light"]){
@@ -135,7 +141,8 @@ figcaption small{display:block;font-size:1em;color:var(--muted)}
   .content{padding:1.05em 1.45em 1.1em;gap:.9em}
   .jobs{gap:.62em}
   .lede{max-width:none}
-  .samples{display:none}
+  .samples,.langbar{display:none}
+  html[lang="es"] body{font-size:9pt}
   a{text-decoration:none}
   h2,.job{break-inside:avoid}
 }
@@ -143,6 +150,11 @@ figcaption small{display:block;font-size:1em;color:var(--muted)}
 </head>
 <body>
 <div class="wrap">
+
+<div class="langbar" role="group" aria-label="Language">
+  <button type="button" data-setlang="en" aria-pressed="true" lang="en">English</button>
+  <button type="button" data-setlang="es" aria-pressed="false" lang="es">Español</button>
+</div>
 
 <main class="sheet">
 <div class="frame">
@@ -163,15 +175,15 @@ figcaption small{display:block;font-size:1em;color:var(--muted)}
 
 <section>
   <h2>Summary</h2>
-  <p class="lede">I draft construction sets that go to permit. At Carolina Pools I drew full AutoCAD sets for DR Horton community pools, the largest a <span class="nb">12-sheet</span> set for a <span class="nb">219,493-gallon</span> public pool, and ran pool builds as project manager. In Blender I model with Python scripts, light and render in a studio scene, and export <span class="nb">game-ready</span> models for the web.</p>
+  <p class="lede" data-i18n="b0">I draft construction sets that go to permit. At Carolina Pools I drew full AutoCAD sets for DR Horton community pools, the largest a <span class="nb">12-sheet</span> set for a <span class="nb">219,493-gallon</span> public pool, and ran pool builds as project manager. In Blender I model with Python scripts, light and render in a studio scene, and export <span class="nb">game-ready</span> models for the web.</p>
 </section>
 
 <section>
   <h2>Skills</h2>
   <dl class="rows">
-    <div class="row"><dt>AutoCAD 2D</dt><dd>Site plans, pool and shell layouts, plumbing layouts and piping isometrics, sections and details, deck and drainage, electrical layouts, equipment schedules, title blocks, <span class="nb">24 × 36 in.</span> sheet sets</dd></div>
-    <div class="row"><dt>Codes</dt><dd>NC public pool rules (<span class="nb">15A NCAC 18A .2500</span>), SC DHEC <span class="nb">Regulation 61-51</span>, NC and SC building codes</dd></div>
-    <div class="row"><dt>Blender 3D</dt><dd>Procedural modeling with Python (bpy, bmesh), materials, studio lighting, <span class="nb">ray-traced</span> rendering, glTF/GLB export</dd></div>
+    <div class="row"><dt>AutoCAD 2D</dt><dd data-i18n="b1">Site plans, pool and shell layouts, plumbing layouts and piping isometrics, sections and details, deck and drainage, electrical layouts, equipment schedules, title blocks, <span class="nb">24 × 36 in.</span> sheet sets</dd></div>
+    <div class="row"><dt>Codes</dt><dd data-i18n="b2">NC public pool rules (<span class="nb">15A NCAC 18A .2500</span>), SC DHEC <span class="nb">Regulation 61-51</span>, NC and SC building codes</dd></div>
+    <div class="row"><dt>Blender 3D</dt><dd data-i18n="b3">Procedural modeling with Python (bpy, bmesh), materials, studio lighting, <span class="nb">ray-traced</span> rendering, glTF/GLB export</dd></div>
     <div class="row"><dt>Also</dt><dd>three.js and WebGL, video editing and motion graphics, commercial pool construction, heavy equipment</dd></div>
   </dl>
 </section>
@@ -185,10 +197,10 @@ figcaption small{display:block;font-size:1em;color:var(--muted)}
       <div>
         <h3>AutoCAD Drafter and Project Manager, <span class="org">Carolina Pools</span></h3>
         <ul>
-          <li>Drafted complete construction and permit sets in AutoCAD for DR Horton community pools and site features, on <span class="nb">24 × 36 in.</span> sheets.</li>
-          <li><b><a href="drawings/tap-root-farms.pdf">Tap Root Farms</a></b>, Fletcher, NC, 2023. Drew all 12 sheets for a <span class="nb">219,493-gallon</span> public pool: 8,456 sq ft of water surface, a <span class="nb">563-bather</span> load and 708 GPM design flow, to North Carolina public pool rules. Credited as designer on five sheets, including the <span class="nb">six-filter</span> <span class="nb">equipment-room</span> piping isometric.</li>
-          <li><b><a href="drawings/adams-glen.pdf">Adams Glen</a></b>, Mauldin, SC, 2024. A <span class="nb">10-sheet</span> set for a <span class="nb">61,700-gallon</span> community pool to SC DHEC <span class="nb">Regulation 61-51</span>, pairing the <span class="nb">equipment-room</span> plan with 3D isometric views of the filtration system.</li>
-          <li><b><a href="drawings/wildbrook-village.pdf">Wildbrook Village</a></b>, Waynesville, NC, 2024. A <span class="nb">5-sheet</span> set for a <span class="nb">nine-foot</span> illuminated stone entrance monument with a water feature: structural views, plumbing and <span class="nb">low-voltage</span> electrical, to the 2018 NC Building Code.</li>
+          <li data-i18n="b4">Drafted complete construction and permit sets in AutoCAD for DR Horton community pools and site features, on <span class="nb">24 × 36 in.</span> sheets.</li>
+          <li data-i18n="b5"><b><a href="drawings/tap-root-farms.pdf">Tap Root Farms</a></b>, Fletcher, NC, 2023. Drew all 12 sheets for a <span class="nb">219,493-gallon</span> public pool: 8,456 sq ft of water surface, a <span class="nb">563-bather</span> load and 708 GPM design flow, to North Carolina public pool rules. Credited as designer on five sheets, including the <span class="nb">six-filter</span> <span class="nb">equipment-room</span> piping isometric.</li>
+          <li data-i18n="b6"><b><a href="drawings/adams-glen.pdf">Adams Glen</a></b>, Mauldin, SC, 2024. A <span class="nb">10-sheet</span> set for a <span class="nb">61,700-gallon</span> community pool to SC DHEC <span class="nb">Regulation 61-51</span>, pairing the <span class="nb">equipment-room</span> plan with 3D isometric views of the filtration system.</li>
+          <li data-i18n="b7"><b><a href="drawings/wildbrook-village.pdf">Wildbrook Village</a></b>, Waynesville, NC, 2024. A <span class="nb">5-sheet</span> set for a <span class="nb">nine-foot</span> illuminated stone entrance monument with a water feature: structural views, plumbing and <span class="nb">low-voltage</span> electrical, to the 2018 NC Building Code.</li>
           <li>Promoted from assistant manager. Learned AutoCAD on the job to speed up permits, then ran commercial pool builds end to end, including chemical treatment and heavy equipment.</li>
         </ul>
       </div>
@@ -200,10 +212,10 @@ figcaption small{display:block;font-size:1em;color:var(--muted)}
         <h3>Founder and Independent Builder, <span class="org">MiCar</span></h3>
         <ul>
           <li>Model cars procedurally in Blender with Python (bpy, bmesh). One script builds nine body styles, from sedan to truck, with paint, glass, chrome and rubber materials in a studio lighting rig.</li>
-          <li>Export each body style as a <span class="nb">game-ready</span> GLB for three.js: about 11,500 triangles and 300 KB, in <span class="nb">real-world</span> metres, with a separate paint mesh and wheels that pivot at the hub.</li>
-          <li>Built a <span class="nb">race-track</span> library in Blender from OpenStreetMap centrelines: a hub and ten circuits, with kerbs, barriers, fences and trees placed by rules that automated tests check.</li>
-          <li>Matched <span class="nb">ray-traced</span> holographic card foils in Blender to a live WebGL shader, so the card looks the same rendered and in the browser.</li>
-          <li>Recast Studio: rebuilt 16 published <span class="nb">landing-page</span> designs from scratch with procedural 3D in WebGL2 and three.js.</li>
+          <li data-i18n="b8">Export each body style as a <span class="nb">game-ready</span> GLB for three.js: about 11,500 triangles and 300 KB, in <span class="nb">real-world</span> metres, with a separate paint mesh and wheels that pivot at the hub.</li>
+          <li data-i18n="b9">Built a <span class="nb">race-track</span> library in Blender from OpenStreetMap centrelines: a hub and ten circuits, with kerbs, barriers, fences and trees placed by rules that automated tests check.</li>
+          <li data-i18n="b10">Matched <span class="nb">ray-traced</span> holographic card foils in Blender to a live WebGL shader, so the card looks the same rendered and in the browser.</li>
+          <li data-i18n="b11">Recast Studio: rebuilt 16 published <span class="nb">landing-page</span> designs from scratch with procedural 3D in WebGL2 and three.js.</li>
         </ul>
       </div>
     </div>
@@ -219,7 +231,7 @@ figcaption small{display:block;font-size:1em;color:var(--muted)}
     <div class="row job">
       <div class="when">Jun 2018 – Jul 2021</div>
       <div>
-        <h3><span class="nb">Front-End</span> Apprentice and Marketing Intern, <span class="org">Red Ventures</span></h3>
+        <h3 data-i18n="b12"><span class="nb">Front-End</span> Apprentice and Marketing Intern, <span class="org">Red Ventures</span></h3>
         <p>Paid apprenticeship in HTML, CSS and JavaScript.</p>
       </div>
     </div>
@@ -239,7 +251,7 @@ figcaption small{display:block;font-size:1em;color:var(--muted)}
 
 <section>
   <h2>Work samples</h2>
-  <p>The full drawing sets (PDF) and live 3D are linked from <a class="nb" href="https://lasting-oasis.github.io/Ivan-Resume/">lasting-oasis.github.io/Ivan-Resume</a>.</p>
+  <p data-i18n="b13">The full drawing sets (PDF) and live 3D are linked from <a class="nb" href="https://lasting-oasis.github.io/Ivan-Resume/">lasting-oasis.github.io/Ivan-Resume</a>.</p>
 </section>
 
 </div>
@@ -281,5 +293,115 @@ figcaption small{display:block;font-size:1em;color:var(--muted)}
 </aside>
 
 </div>
+<script>window.ES_TEXT={"Language": "Idioma", "AutoCAD 2D construction layout": "Dibujo de construcción 2D en AutoCAD", "Blender 3D modeling and photorealistic rendering": "Modelado 3D y renderizado fotorrealista en Blender", "Location": "Ubicación", "Email": "Correo", "Portfolio": "Portafolio", "Summary": "Resumen", "Skills": "Habilidades", "Experience": "Experiencia", "Education": "Educación", "Work samples": "Muestras de trabajo", "Selected sheets and renders": "Hojas y renders seleccionados", "Codes": "Códigos", "Also": "Además", "three.js and WebGL, video editing and motion graphics, commercial pool construction, heavy equipment": "three.js y WebGL, edición de video y gráficos animados, construcción de piscinas comerciales, equipo pesado", "Mar 2026 – Present": "Mar 2026 – Presente", "Jan 2020 – Present": "Ene 2020 – Presente", "AutoCAD Drafter and Project Manager,": "Dibujante de AutoCAD y gerente de proyectos,", "Promoted from assistant manager. Learned AutoCAD on the job to speed up permits, then ran commercial pool builds end to end, including chemical treatment and heavy equipment.": "Ascendido desde asistente de gerente. Aprendí AutoCAD en el trabajo para agilizar los permisos y luego dirigí obras de piscinas comerciales de principio a fin, con tratamiento químico y equipo pesado.", "Founder and Independent Builder,": "Fundador y desarrollador independiente,", "Model cars procedurally in Blender with Python (bpy, bmesh). One script builds nine body styles, from sedan to truck, with paint, glass, chrome and rubber materials in a studio lighting rig.": "Modelo autos de forma procedural en Blender con Python (bpy, bmesh). Un solo script construye nueve estilos de carrocería, de sedán a camioneta, con materiales de pintura, vidrio, cromo y caucho bajo luz de estudio.", "Accounting and Operations,": "Contabilidad y operaciones,", "Keep the books in QuickBooks. Prep and refinish vehicles, including a full collision repair and repaint.": "Llevo la contabilidad en QuickBooks. Preparo y repinto vehículos, incluida una reparación completa de choque.", "Paid apprenticeship in HTML, CSS and JavaScript.": "Aprendizaje pagado en HTML, CSS y JavaScript.", "B.A., Business Administration, concentration in Accounting,": "Licenciatura en Administración de Empresas, énfasis en Contabilidad,", "Site plan": "Plano del sitio", "Pool layout": "Trazado de la piscina", "Equipment-room piping isometric": "Isométrico de tubería del cuarto de equipos", "Equipment-room plan and 3D views": "Planta del cuarto de equipos y vistas 3D", "Nine body styles from one Blender script": "Nueve estilos de carrocería con un solo script de Blender", "Card foils, live WebGL above and Blender below": "Acabados de tarjetas: WebGL en vivo arriba y Blender abajo", "Site plan of the Tap Root Farms pool, deck, bathhouse and equipment room, with a pool data table": "Plano del sitio de la piscina Tap Root Farms, con la plataforma, los baños, el cuarto de equipos y una tabla de datos de la piscina", "Dimensioned layout of the pool's round basins and lap lanes, with swim-lane marker details": "Trazado acotado de los vasos redondos y los carriles de la piscina, con detalles de las marcas de carril", "Piping isometric of the equipment room with six filter tanks, pumps and backwash line": "Isométrico de tubería del cuarto de equipos con seis tanques de filtro, bombas y línea de retrolavado", "Equipment-room plan and slab penetrations above two 3D isometric views of the filters and piping": "Planta del cuarto de equipos y pasos en la losa, sobre dos vistas isométricas 3D de los filtros y la tubería", "Studio renders of low-poly truck, SUV, sedan, coupe, sports car and hatchback models": "Renders de estudio de modelos low-poly de camioneta, SUV, sedán, cupé, deportivo y hatchback", "Two rows of four holographic cards: the browser shader above and the Blender render below": "Dos filas de cuatro tarjetas holográficas: el shader del navegador arriba y el render de Blender abajo"};window.ES_HTML={"b0": "Dibujo juegos de planos de construcción para permiso. En Carolina Pools dibujé en AutoCAD juegos completos para piscinas comunitarias de DR Horton, el mayor de <span class=\"nb\">12 hojas<\/span> para una piscina pública de <span class=\"nb\">219,493 galones<\/span>, y dirigí obras como gerente de proyectos. En Blender modelo con scripts de Python, ilumino y renderizo en estudio y exporto modelos <span class=\"nb\">listos para juegos<\/span> para la web.", "b1": "Planos del sitio, trazados de piscina y casco, planos de plomería e isométricos de tubería, secciones y detalles, plataforma y drenaje, planos eléctricos, cuadros de equipos, cajetines, juegos de hojas de <span class=\"nb\">24 × 36 pulg.<\/span>", "b2": "Reglas de piscinas públicas de NC (<span class=\"nb\">15A NCAC 18A .2500<\/span>), <span class=\"nb\">Reglamento 61-51<\/span> del SC DHEC, códigos de construcción de NC y SC", "b3": "Modelado procedural con Python (bpy, bmesh), materiales, iluminación de estudio, renderizado por trazado de rayos, exportación glTF/GLB", "b4": "Dibujé en AutoCAD juegos completos de planos de construcción y permiso para piscinas comunitarias y elementos de sitio de DR Horton, en hojas de <span class=\"nb\">24 × 36 pulg.<\/span>", "b5": "<b><a href=\"https://lasting-oasis.github.io/Ivan-Resume/drawings/tap-root-farms.pdf\">Tap Root Farms<\/a><\/b>, Fletcher, NC, 2023. Dibujé las 12 hojas de una piscina pública de <span class=\"nb\">219,493 galones<\/span>: 8,456 pies² de agua, 563 bañistas y un caudal de diseño de 708 GPM, según las reglas de piscinas públicas de NC. Figuro como diseñador en cinco hojas, entre ellas el isométrico de tubería del cuarto de equipos.", "b6": "<b><a href=\"https://lasting-oasis.github.io/Ivan-Resume/drawings/adams-glen.pdf\">Adams Glen<\/a><\/b>, Mauldin, SC, 2024. Un juego de <span class=\"nb\">10 hojas<\/span> para una piscina comunitaria de <span class=\"nb\">61,700 galones<\/span> según el <span class=\"nb\">Reglamento 61-51<\/span> del SC DHEC, que combina la planta del cuarto de equipos con vistas isométricas 3D del sistema de filtración.", "b7": "<b><a href=\"https://lasting-oasis.github.io/Ivan-Resume/drawings/wildbrook-village.pdf\">Wildbrook Village<\/a><\/b>, Waynesville, NC, 2024. Un juego de <span class=\"nb\">5 hojas<\/span> para un monumento de entrada de piedra iluminado de <span class=\"nb\">nueve pies<\/span>, con fuente: vistas estructurales, plomería y electricidad de <span class=\"nb\">bajo voltaje<\/span>, según el Código de Construcción de NC de 2018.", "b8": "Exporto cada estilo como GLB <span class=\"nb\">listo para juegos<\/span> para three.js: unos 11,500 triángulos y 300 KB, en metros reales, con malla de pintura aparte y ruedas que giran en el buje.", "b9": "Construí en Blender una biblioteca de pistas a partir de trazados de OpenStreetMap: un centro y diez circuitos, con bordillos, barreras, vallas y árboles colocados por reglas con pruebas automatizadas.", "b10": "Igualé los acabados holográficos de las tarjetas renderizados en Blender con un shader WebGL en vivo, para que la tarjeta se vea igual en ambos.", "b11": "Recast Studio: reconstruí desde cero 16 páginas de aterrizaje publicadas, con 3D procedural en WebGL2 y three.js.", "b12": "Aprendiz de <span class=\"nb\">front-end<\/span> y pasante de marketing, <span class=\"org\">Red Ventures<\/span>", "b13": "Los juegos completos de planos (PDF) y el 3D en vivo están enlazados en <a class=\"nb\" href=\"https://lasting-oasis.github.io/Ivan-Resume/\">lasting-oasis.github.io/Ivan-Resume<\/a>."};window.ES_META={"title": "Currículum de dibujo y 3D de Ivan Novoa", "description": "Ivan Novoa: dibujo de construcción 2D en AutoCAD, modelado 3D y renderizado fotorrealista en Blender. Charlotte, NC."};</script>
+<script>/* English / Spanish switch. Text stays English in the HTML; Spanish comes from ES_TEXT (text
+   fragments, matched with whitespace collapsed) and ES_HTML (whole blocks marked data-i18n).
+   The choice is kept in localStorage and shared by every page on the site; ?lang=es or ?lang=en
+   in the address sets it. A first visit follows the browser's language. */
+(function(){
+  "use strict";
+  var KEY = 'ivan-lang';
+  var T = window.ES_TEXT || {}, H = window.ES_HTML || {}, M = window.ES_META || {};
+  var ATTRS = ['alt', 'aria-label', 'placeholder', 'title'];
+  var SKIP = { SCRIPT:1, STYLE:1, NOSCRIPT:1, TEXTAREA:1 };
+  var lang = 'en', busy = false;
+  var texts = [], attrs = [], blocks = [];
+  var enTitle = document.title;
+  var meta = document.querySelector('meta[name="description"]');
+  var enDesc = meta ? meta.getAttribute('content') : '';
+
+  function norm(s){ return s.replace(/\s+/g, ' ').trim(); }
+
+  function trNode(n){
+    var v = n.nodeValue, k = norm(v);
+    if (!k || !Object.prototype.hasOwnProperty.call(T, k)) return;
+    var lead = v.match(/^\s*/)[0], tail = v.match(/\s*$/)[0];
+    var es = lead + T[k] + tail;
+    texts.push({ n:n, en:v, es:es });
+    n.nodeValue = es;
+  }
+  function trAttrs(el){
+    for (var i = 0; i < ATTRS.length; i++){
+      var a = ATTRS[i], v = el.getAttribute && el.getAttribute(a);
+      if (!v) continue;
+      var k = norm(v);
+      if (Object.prototype.hasOwnProperty.call(T, k)){ attrs.push({ el:el, a:a, en:v, es:T[k] }); el.setAttribute(a, T[k]); }
+    }
+  }
+  function walk(root){
+    if (root.nodeType === 3){ if (root.parentNode && !SKIP[root.parentNode.nodeName]) trNode(root); return; }
+    if (root.nodeType !== 1 || SKIP[root.nodeName]) return;
+    trAttrs(root);
+    var tw = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
+      acceptNode: function(x){ return (x.nodeType === 1 && SKIP[x.nodeName]) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; }
+    });
+    var list = [], x;
+    while ((x = tw.nextNode())) list.push(x);
+    for (var i = 0; i < list.length; i++){ if (list[i].nodeType === 3) trNode(list[i]); else trAttrs(list[i]); }
+  }
+
+  function toSpanish(){
+    var els = document.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < els.length; i++){
+      var key = els[i].getAttribute('data-i18n');
+      if (H[key] === undefined) continue;
+      blocks.push({ el:els[i], en:els[i].innerHTML });
+      els[i].innerHTML = H[key];
+    }
+    walk(document.body);
+    if (M.title) document.title = M.title;
+    if (meta && M.description) meta.setAttribute('content', M.description);
+  }
+  function toEnglish(){
+    var i;
+    for (i = texts.length - 1; i >= 0; i--){ var t = texts[i]; if (t.n.nodeValue === t.es) t.n.nodeValue = t.en; }
+    for (i = attrs.length - 1; i >= 0; i--){ var a = attrs[i]; if (a.el.getAttribute(a.a) === a.es) a.el.setAttribute(a.a, a.en); }
+    for (i = blocks.length - 1; i >= 0; i--) blocks[i].el.innerHTML = blocks[i].en;
+    texts = []; attrs = []; blocks = [];
+    document.title = enTitle;
+    if (meta) meta.setAttribute('content', enDesc);
+  }
+
+  function setLang(l, save){
+    l = (l === 'es') ? 'es' : 'en';
+    if (save){ try { localStorage.setItem(KEY, l); } catch (e) {} }
+    var btns = document.querySelectorAll('[data-setlang]');
+    for (var i = 0; i < btns.length; i++) btns[i].setAttribute('aria-pressed', String(btns[i].getAttribute('data-setlang') === l));
+    if (l === lang) return;
+    busy = true;
+    if (l === 'es') toSpanish(); else toEnglish();
+    lang = l;
+    document.documentElement.lang = l;
+    busy = false;
+  }
+
+  // Text that the page's other scripts write later (labels, form messages) is translated as it appears.
+  if (window.MutationObserver){
+    new MutationObserver(function(muts){
+      if (lang !== 'es' || busy) return;
+      busy = true;
+      for (var i = 0; i < muts.length; i++){
+        var m = muts[i];
+        if (m.type === 'characterData') trNode(m.target);
+        else if (m.type === 'attributes') trAttrs(m.target);
+        else for (var j = 0; j < m.addedNodes.length; j++) walk(m.addedNodes[j]);
+      }
+      busy = false;
+    }).observe(document.body, { subtree:true, childList:true, characterData:true, attributes:true, attributeFilter:ATTRS });
+  }
+
+  var btns = document.querySelectorAll('[data-setlang]');
+  for (var i = 0; i < btns.length; i++){
+    btns[i].addEventListener('click', function(){ setLang(this.getAttribute('data-setlang'), true); });
+  }
+
+  var start = null;
+  var q = /[?&]lang=(en|es)\b/.exec(location.search);
+  if (q){ start = q[1]; try { localStorage.setItem(KEY, start); } catch (e) {} }
+  if (!start){ try { start = localStorage.getItem(KEY); } catch (e) {} }
+  if (!start) start = /^es\b/i.test(navigator.language || '') ? 'es' : 'en';
+  setLang(start, false);
+})();
+</script>
 </body>
 </html>
